@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import ReactPlayer from "react-player/youtube";
+import ReactPlayer from "react-player";
 
 type PlayButtonProps = {
   isPlaying: boolean;
@@ -8,6 +8,7 @@ type PlayButtonProps = {
   currentIndex: number;
   BGM: { title: string; url: string }[];
   volume: number; // New prop
+  onEnded: () => void;
 };
 
 const PlayButton: React.FC<PlayButtonProps> = ({
@@ -16,6 +17,7 @@ const PlayButton: React.FC<PlayButtonProps> = ({
   currentIndex,
   BGM,
   volume,
+  onEnded,
 }) => {
   const iconSize: number = 20;
 
@@ -50,11 +52,12 @@ const PlayButton: React.FC<PlayButtonProps> = ({
         style={{ display: "none" }}
         url={BGM[currentIndex].url}
         playing={isPlaying}
-        loop={true}
+        loop={false}
         muted={false}
         volume={volume} // Dynamic volume
         width="0"
         height="0"
+        onEnded={onEnded}
       />
     </>
   );

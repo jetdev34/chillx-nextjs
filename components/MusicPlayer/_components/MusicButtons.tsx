@@ -31,8 +31,12 @@ const MusicButtons: React.FC<Props> = ({
   useHotkeys(KEY_SHORTCUTS.next, () => handleNext());
   useHotkeys(KEY_SHORTCUTS.previous, () => handlePrevious());
   useHotkeys(KEY_SHORTCUTS.shuffle, () => handleShuffle());
-  useHotkeys(KEY_SHORTCUTS.volumeDown, () => setVolume(volume - 0.1));
-  useHotkeys(KEY_SHORTCUTS.volumeUp, () => setVolume(volume + 0.1));
+  useHotkeys(KEY_SHORTCUTS.volumeDown, () =>
+    setVolume((v) => Math.max(0, Math.round((v - 0.1) * 10) / 10)),
+  );
+  useHotkeys(KEY_SHORTCUTS.volumeUp, () =>
+    setVolume((v) => Math.min(1, Math.round((v + 0.1) * 10) / 10)),
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -43,6 +47,7 @@ const MusicButtons: React.FC<Props> = ({
           currentIndex={currentIndex}
           BGM={BGM}
           volume={volume}
+          onEnded={handleNext}
         />
         <ShuffleButton onClick={handleShuffle} />
         <PreviousButton onClick={handlePrevious} />
